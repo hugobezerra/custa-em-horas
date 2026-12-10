@@ -1,0 +1,283 @@
+/* Variáveis de cores e bordas da interface */
+:root {
+  --bg: #F1F5F9;
+  --surface: #FFFFFF;
+  --primary: #0F766E;
+  --primary-dark: #115E59;
+  --primary-light: #CCFBF1;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --border: #CBD5E1;
+  --danger: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --radius: 14px;
+}
+
+/* Padronização de caixa e margens */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Corpo da aplicação com área segura inferior */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+
+/* Cabeçalho superior */
+.app-header {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  padding: calc(20px + env(safe-area-inset-top)) 20px 22px;
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  opacity: 0.92;
+  margin-top: 4px;
+}
+
+/* Container central responsivo */
+.container {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Cartões de seção */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 8px;
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.card-header h2 {
+  margin-bottom: 0;
+}
+
+/* Selo de dados salvos no dispositivo */
+.badge {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.field-group {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+/* Campos acessíveis com altura mínima amigável ao toque */
+input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  font-size: 1.05rem;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--text);
+  transition: border-color 0.15s;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
+}
+
+.valor-hora-info {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.actions-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Botões */
+.btn {
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  flex: 1;
+  transition: background-color 0.15s, opacity 0.15s;
+}
+
+.btn:active {
+  opacity: 0.85;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.btn-secondary {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--text-muted);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  flex: 0 0 auto;
+}
+
+/* Mensagem de erro */
+.error-box {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid #FECACA;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+/* Cartão de resultado */
+.result-box {
+  margin-top: 16px;
+  padding: 16px;
+  background: #F0FDFA;
+  border: 1.5px solid #99F6E4;
+  border-radius: 12px;
+}
+
+.result-label {
+  font-size: 0.88rem;
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.result-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text);
+  margin: 6px 0;
+}
+
+.result-detail {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+/* Informações e aviso legal */
+.info-card p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.disclaimer {
+  font-size: 0.84rem !important;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-bottom: 0 !important;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* Lista de histórico */
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.history-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.history-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.history-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.btn-delete-item {
+  background: none;
+  border: none;
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 1.1rem;
+  min-width: 40px;
+  min-height: 40px;
+  cursor: pointer;
+}

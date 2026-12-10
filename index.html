@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Codificação e ajuste de tela para dispositivos móveis -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F766E" />
+  <title>Custa em Horas</title>
+  <!-- Manifesto PWA e folha de estilos -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- Registra o Service Worker para operação offline -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</head>
+<body>
+  <!-- Cabeçalho do aplicativo -->
+  <header class="app-header">
+    <h1>Custa em Horas</h1>
+    <p class="subtitle">Quanto tempo de trabalho custa isso?</p>
+  </header>
+
+  <main class="container">
+    <!-- 1. Base de salário líquido e jornada mensal -->
+    <section class="card" aria-labelledby="sec-renda">
+      <div class="card-header">
+        <h2 id="sec-renda">1. Sua base de trabalho</h2>
+        <span id="badge-salvo" class="badge" hidden>Salvo no aparelho</span>
+      </div>
+
+      <div class="field-group">
+        <label for="salario">Salário líquido mensal (R$)</label>
+        <input
+          type="text"
+          id="salario"
+          inputmode="numeric"
+          placeholder="R$ 2.400,00"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="field-group">
+        <label for="horas">Horas trabalhadas por mês</label>
+        <input
+          type="number"
+          id="horas"
+          inputmode="decimal"
+          min="1"
+          max="744"
+          step="0.5"
+          placeholder="Ex: 160"
+        />
+      </div>
+
+      <p class="valor-hora-info" id="valor-hora-preview">
+        Valor estimado da sua hora: <strong>—</strong>
+      </p>
+
+      <div class="actions-row">
+        <button type="button" id="btn-salvar-base" class="btn btn-secondary">
+          Salvar dados
+        </button>
+        <button type="button" id="btn-limpar-base" class="btn btn-ghost">
+          Limpar
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Dados da compra e resultado imediato -->
+    <section class="card" aria-labelledby="sec-compra">
+      <h2 id="sec-compra">2. Dados da compra</h2>
+
+      <div class="field-group">
+        <label for="preco">Preço do produto ou serviço (R$)</label>
+        <input
+          type="text"
+          id="preco"
+          inputmode="numeric"
+          placeholder="R$ 217,50"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="field-group">
+        <label for="descricao">Nome ou descrição (opcional)</label>
+        <input
+          type="text"
+          id="descricao"
+          maxlength="60"
+          placeholder="Ex: Fone de ouvido, jantar, tênis..."
+        />
+      </div>
+
+      <div id="mensagem-erro" class="error-box" role="alert" hidden></div>
+
+      <div id="resultado-box" class="result-box" aria-live="polite" hidden>
+        <p class="result-label" id="resultado-titulo">Tempo equivalente:</p>
+        <p class="result-value" id="resultado-texto"></p>
+        <p class="result-detail" id="resultado-detalhe"></p>
+
+        <div class="actions-row">
+          <button type="button" id="btn-salvar-historico" class="btn btn-primary">
+            Registrar no histórico
+          </button>
+          <button type="button" id="btn-limpar-compra" class="btn btn-ghost">
+            Nova consulta
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Explicação da fórmula e aviso informativo -->
+    <section class="card info-card" aria-labelledby="sec-como-funciona">
+      <h2 id="sec-como-funciona">Como o cálculo é feito</h2>
+      <p>
+        Dividimos o seu <strong>salário líquido mensal</strong> pelas
+        <strong>horas trabalhadas no mês</strong> para estimar quanto vale cada hora
+        do seu trabalho. Em seguida, dividimos o preço da compra por esse valor por hora.
+      </p>
+      <p class="disclaimer">
+        Esta ferramenta oferece apenas uma referência matemática informativa para ajudar na
+        sua percepção de custos e não constitui recomendação ou aconselhamento financeiro.
+      </p>
+    </section>
+
+    <!-- 4. Histórico salvo localmente no dispositivo -->
+    <section class="card" aria-labelledby="sec-historico">
+      <div class="card-header">
+        <h2 id="sec-historico">Histórico recente</h2>
+        <button type="button" id="btn-limpar-historico" class="btn btn-ghost btn-sm" hidden>
+          Apagar tudo
+        </button>
+      </div>
+      <p id="historico-vazio" class="muted">Nenhum cálculo salvo no histórico ainda.</p>
+      <ul id="lista-historico" class="history-list"></ul>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
