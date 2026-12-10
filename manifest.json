@@ -1,7 +1,9 @@
 {
+  "id": "br.com.custaemhoras.app",
   "name": "Custa em Horas",
   "short_name": "Custa em Horas",
   "description": "Quanto tempo de trabalho custa isso? Calcule o preço das compras em horas.",
+  "categories": ["finance", "utilities"],
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
